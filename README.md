@@ -1,6 +1,6 @@
 <div align="center">
 
-# ☸️ Production-Grade AKS — Kubernetes on Azure
+# Production-Grade AKS — Kubernetes on Azure
 [![AKS Platform CI](https://github.com/rahulgoyaldevops/kubernetes-production-aks/actions/workflows/aks-ci.yml/badge.svg)](https://github.com/rahulgoyaldevops/kubernetes-production-aks/actions/workflows/aks-ci.yml)
 [![Kubernetes](https://img.shields.io/badge/Kubernetes-AKS-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)](https://azure.microsoft.com/en-us/products/kubernetes-service)
 [![Terraform](https://img.shields.io/badge/Terraform-Provisioning-623CE4?style=for-the-badge&logo=terraform&logoColor=white)](https://www.terraform.io/)
@@ -9,13 +9,13 @@
 
 **Production-ready AKS cluster deployment with Terraform — including monitoring, RBAC, network policies, GitOps, and day-2 operations.**
 
-*Not a tutorial cluster. This is how production actually runs.*
+
 
 </div>
 
 ---
 
-## 🎯 Design Principles
+## Design Principles
 
 > Running Kubernetes in production is not about `kubectl apply`. It's about:
 > - **Security by default** — RBAC, network policies, pod security standards
@@ -23,7 +23,7 @@
 > - **GitOps** — the cluster state matches the git state, always
 > - **Cost efficiency** — right-sized nodes, autoscaling, spot instances
 
-## 🏗️ Architecture
+## Architecture
 > 📘 **Architecture Decision Record:** [ADR-001: AKS Platform Architecture](docs/adr/001-aks-platform-architecture.md)
 > 
 ```
@@ -65,7 +65,7 @@
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-## 📁 Repository Structure
+## Repository Structure
 
 ```
 kubernetes-production-aks/
@@ -92,23 +92,18 @@ kubernetes-production-aks/
 │   ├── monitoring/                       # Prometheus + Grafana stack
 │   └── sample-app/                       # Example deployment
 │
-├── argocd/                               # GitOps Configuration
-│   ├── install/                          # ArgoCD installation
-│   ├── applications/                     # ArgoCD Application CRDs
-│   └── projects/                         # ArgoCD Projects
-│
-├── helm-charts/                          # Custom Helm Charts
-│   └── base-app/                         # Base application chart
+├── gitops/argocd/                  # GitOps Configuration
+│   └── root-app-of-apps.yaml       # ArgoCD App-of-Apps root
 │
 ├── docs/
-│   ├── AKS_BEST_PRACTICES.md
-│   ├── TROUBLESHOOTING.md
-│   └── SCALING_GUIDE.md
+│   ├── adr/                        # Architecture Decision Records
+│   ├── CROSS_REGION_BCDR_RUNBOOK.md
+│   └── PRODUCTION_DAY2_GUIDE.md
 │
 └── README.md
 ```
 
-## 🔐 Security Configuration
+## Security Configuration
 
 | Feature | Implementation |
 |:--|:--|
@@ -121,7 +116,7 @@ kubernetes-production-aks/
 | **Node Security** | Automatic OS patches, ephemeral disks |
 | **Audit Logging** | Full API server audit logs to Log Analytics |
 
-## 📊 Monitoring Stack
+## Monitoring Stack
 
 ```
   Application Metrics          Infrastructure Metrics
@@ -148,7 +143,7 @@ kubernetes-production-aks/
   └──────────┘    └──────────────┘
 ```
 
-## ⚡ Key Terraform Configuration
+## Key Terraform Configuration
 
 ```hcl
 resource "azurerm_kubernetes_cluster" "aks" {
@@ -203,7 +198,7 @@ resource "azurerm_kubernetes_cluster" "aks" {
 }
 ```
 
-## 🚀 Quick Start
+## Quick Start
 
 ```bash
 # 1. Deploy AKS cluster
@@ -225,7 +220,7 @@ kubectl apply -f argocd/install/
 kubectl apply -f kubernetes/sample-app/
 ```
 
-## 📋 Day-2 Operations Checklist
+## Day-2 Operations Checklist
 
 - [ ] Node pool scaling policies reviewed monthly
 - [ ] Kubernetes version upgrade plan (stay within N-2)
