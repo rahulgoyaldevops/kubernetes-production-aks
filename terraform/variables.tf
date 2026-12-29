@@ -23,21 +23,21 @@ variable "kubernetes_version" {
 }
 
 variable "system_vm_size" {
-  type        = string
-  default     = "Standard_D4s_v5"
+  type    = string
+  default = "Standard_D4s_v5"
 }
 
 variable "user_vm_size" {
-  type        = string
-  default     = "Standard_D8s_v5"
+  type    = string
+  default = "Standard_D8s_v5"
 }
 
 variable "common_tags" {
-  type        = map(string)
+  type = map(string)
   default = {
-    ManagedBy   = "Terraform"
+    ManagedBy      = "Terraform"
     TechnicalOwner = "Rahul Goyal (Senior DevOps Engineer)"
-    CostCenter  = "CoreInfra"
-    Tier        = "Tier-1 Production"
+    CostCenter     = "CoreInfra"
+    Tier           = "Tier-1 Production"
   }
 }
